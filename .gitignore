@@ -1,0 +1,15 @@
+.venv/
+.venv-test/
+node_modules/
+dist/
+.cache/
+.jupyterlite.doit.db
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.vercel/
+tests/generated/
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+junit.xml

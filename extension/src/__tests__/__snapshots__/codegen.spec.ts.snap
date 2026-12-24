@@ -1,0 +1,102 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`generated code awkward_regression 1`] = `
+{
+  "code": "import statsmodels.formula.api as smf
+
+# Linear regression: outcome ~ predictors
+# C() treats a variable as categories
+# Q() is needed when a column name has spaces or symbols, or is a Python word
+model = smf.ols("Q('it\\\\'s \\"odd\\"') ~ Q('back\\\\\\\\slash') + C(Q('class')) + C(Q('yes/no')) + C(año)", data=awkward).fit()
+model.summary()",
+}
+`;
+
+exports[`generated code awkward_scatter 1`] = `
+{
+  "code": "import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Scatter plot: each point is one row
+sns.scatterplot(data=awkward, x="it's \\"odd\\"", y="back\\\\slash", hue="class")
+plt.show()",
+}
+`;
+
+exports[`generated code describe 1`] = `
+{
+  "code": "# Summary statistics: count, mean, spread and quartiles
+sales_data.describe()",
+}
+`;
+
+exports[`generated code describe_columns 1`] = `
+{
+  "code": "# Summary statistics; NaN means that a statistic does not apply to that column
+sales_data[["ad spend", "región"]].describe(include="all")",
+}
+`;
+
+exports[`generated code read_csv 1`] = `
+{
+  "code": "import pandas as pd
+
+# Read the CSV file into a DataFrame
+sales_data = pd.read_csv("data/store_sales.csv")
+
+# Show the first rows to check that it was read correctly
+sales_data.head()",
+}
+`;
+
+exports[`generated code regression 1`] = `
+{
+  "code": "import statsmodels.formula.api as smf
+
+# Linear regression: outcome ~ predictors
+# Q() is needed when a column name has spaces or symbols, or is a Python word
+# Rows with missing values are left out: compare "No. Observations" with your number of rows
+model = smf.ols("sales ~ Q('ad spend')", data=sales_data).fit()
+model.summary()",
+}
+`;
+
+exports[`generated code regression_category 1`] = `
+{
+  "code": "import statsmodels.formula.api as smf
+
+# Linear regression: outcome ~ predictors
+# C() treats a variable as categories
+# Q() is needed when a column name has spaces or symbols, or is a Python word
+# Rows with missing values are left out: compare "No. Observations" with your number of rows
+model = smf.ols("sales ~ Q('ad spend') + price + C(región)", data=sales_data).fit()
+model.summary()",
+}
+`;
+
+exports[`generated code scatter 1`] = `
+{
+  "code": "import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Scatter plot: each point is one row
+# Rows with missing values in these columns are not drawn
+sns.scatterplot(data=sales_data, x="ad spend", y="sales")
+plt.show()",
+}
+`;
+
+exports[`generated code scatter_options 1`] = `
+{
+  "code": "import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Scatter plot: each point is one row
+# Rows with missing values in these columns are not drawn
+sns.scatterplot(data=sales_data, x="ad spend", y="sales", hue="región")
+plt.title("Sales and \\"ads\\"")
+plt.xlabel("Advertising")
+plt.ylabel("Sales")
+plt.show()",
+}
+`;

@@ -1,0 +1,73 @@
+.sl-Sidebar {
+  overflow-y: auto;
+  padding: 8px;
+  color: var(--jp-ui-font-color1);
+  background: var(--jp-layout-color1);
+  font-size: var(--jp-ui-font-size1);
+}
+
+.sl-Sidebar summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.sl-Menu {
+  border-top: 1px solid var(--jp-border-color2);
+}
+
+.sl-Menu > summary {
+  font-weight: 600;
+}
+
+.sl-Action {
+  margin-left: 12px;
+}
+
+.sl-Action form {
+  padding: 0 0 12px 12px;
+}
+
+.sl-Field {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sl-Field > span {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.sl-Field select,
+.sl-Field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px;
+  color: var(--jp-ui-font-color1);
+  background: var(--jp-layout-color0);
+  border: 1px solid var(--jp-border-color1);
+}
+
+.sl-Check {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin: 4px 0;
+}
+
+.sl-Indent {
+  margin-left: 20px;
+}
+
+.sl-Sidebar fieldset {
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--jp-border-color2);
+}
+
+.sl-Note {
+  color: var(--jp-ui-font-color2);
+}
+
+.sl-Error {
+  color: var(--jp-error-color0);
+}

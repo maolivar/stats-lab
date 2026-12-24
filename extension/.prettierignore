@@ -1,0 +1,8 @@
+node_modules
+**/node_modules
+**/lib
+**/package.json
+!/package.json
+stats_lab_sidebar
+eslint.config.mjs
+.venv

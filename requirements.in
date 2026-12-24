@@ -1,0 +1,6 @@
+# Build tools for the site. After editing, run:
+#   uv pip compile requirements.in -o requirements.txt --python-version 3.13 --universal
+jupyterlite-core==0.8.7
+jupyterlite-pyodide-kernel[lock]==0.8.7
+jupyterlab==4.6.6
+jupyter-server

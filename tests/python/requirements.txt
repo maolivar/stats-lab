@@ -1,0 +1,11 @@
+# Same versions as Pyodide 314.0.6 (Python 3.14), which jupyterlite-pyodide-kernel 0.8.7 uses
+numpy==2.4.6
+pandas==3.0.2
+scipy==1.18.0
+statsmodels==0.14.6
+patsy==1.0.2
+scikit-learn==1.8.0
+matplotlib==3.10.8
+seaborn==0.13.2
+ipython==9.12.0
+pytest==9.2.0
