@@ -55,6 +55,11 @@ export class Sidebar extends ReactWidget {
                   {strings.refresh}
                 </button>
               </header>
+              {model.starting && (
+                <p className="sl-Starting" role="status">
+                  {strings.starting}
+                </p>
+              )}
               {model.failed && <p className="sl-Error">{strings.readFailed}</p>}
               <Menu title={M.data}>
                 <ReadCsvForm {...props} />

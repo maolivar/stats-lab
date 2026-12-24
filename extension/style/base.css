@@ -68,6 +68,11 @@
   color: var(--jp-ui-font-color2);
 }
 
+.sl-Starting {
+  padding: 6px 8px;
+  background: var(--jp-warn-color3);
+}
+
 .sl-Error {
   color: var(--jp-error-color0);
 }

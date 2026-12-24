@@ -10,6 +10,8 @@ export const strings = {
   inserted: 'Code added below the active cell. Read it, then run it.',
   choose: 'Choose…',
   none: 'None',
+  starting:
+    'Python is starting. Wait for this message to go away before you run a cell.',
   noNotebook: 'Open a notebook to use this sidebar.',
   noFrames: 'No DataFrames yet. Read a CSV file and run the cell.',
   readFailed: 'Could not read the variables. Press Refresh to try again.',

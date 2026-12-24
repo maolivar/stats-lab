@@ -30,6 +30,7 @@ See the README. In short: `bash scripts/build.sh`; `jlpm test` in `extension/` b
 
 - **Versions move together.** jupyterlite-core 0.8.7 bundles JupyterLab 4.6.5, and its kernel uses Pyodide 314.0.6. `@jupyterlab/core-meta` must match the bundled JupyterLab exactly, and `tests/python/requirements.txt` must match the Pyodide lockfile.
 - The Pyodide kernel ignores `silent` and counts every execution. The probe in `kernel.ts` takes its own execution back out, or `Out[n]` runs ahead of `In [n]`.
+- JupyterLab drops a cell that is run before the kernel is ready. The sidebar shows a message until the first probe is answered.
 - JupyterLite returns a subfolder without its content unless `contents.get` is called with `{ content: true }`.
 - `jupyter lite build` succeeds even if an addon fails. `scripts/build.sh` checks that seaborn and the extension are in `dist/`.
 - Set lock options in the config file: on the command line, a single value is rejected.

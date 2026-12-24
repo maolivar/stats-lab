@@ -27,6 +27,7 @@ test('build a regression from the sidebar', async ({ page }) => {
   await read.getByLabel('Name for the DataFrame').fill('stores');
   await insert('Read CSV');
   await expect(cells).toHaveCount(before + 1);
+  await expect(sidebar.getByText('Python is starting')).toBeHidden();
   // Inserted, not run
   await expect(outputs).toHaveCount(0);
 
@@ -66,4 +67,24 @@ test('build a regression from the sidebar', async ({ page }) => {
   expect(numbers.filter(n => n.trim())).toEqual(['[1]:', '[2]:']);
 
   await page.screenshot({ path: test.info().outputPath('done.png') });
+});
+
+test('on a slow connection, the sidebar says when cells can run', async ({
+  page
+}) => {
+  await page.route('**/*', async route => {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    await route.continue().catch(() => {});
+  });
+  await page.goto('lab/index.html?path=advertising-and-sales.ipynb');
+  const starting = page.getByText('Python is starting');
+  await expect(starting).toBeVisible();
+  await expect(starting).toBeHidden();
+
+  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
+  await page.keyboard.insertText('6 * 7');
+  await page.keyboard.press('Shift+Enter');
+  await expect(
+    page.locator('.jp-Notebook .jp-OutputArea-output', { hasText: '42' })
+  ).toBeVisible();
 });

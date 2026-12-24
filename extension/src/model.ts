@@ -17,6 +17,8 @@ export class SidebarModel {
   /** CSV files, as paths relative to the notebook. */
   files: string[] = [];
   failed = false;
+  /** True until Python answers. JupyterLab loses cells that are run before. */
+  starting = true;
 
   constructor(
     private tracker: INotebookTracker,
@@ -64,12 +66,15 @@ export class SidebarModel {
   private onNotebookChanged(): void {
     this.frames = [];
     this.failed = false;
+    this.starting = true;
     this._changed.emit();
     const panel = this.panel;
     if (panel && !this.watched.has(panel)) {
       this.watched.add(panel);
       const update = () => {
         if (panel === this.panel) {
+          this.starting = true;
+          this._changed.emit();
           this.scheduleFrames();
         }
       };
@@ -94,20 +99,24 @@ export class SidebarModel {
     const panel = this.panel;
     let frames: IFrame[] = [];
     let failed = false;
+    let starting = true;
     try {
       await panel?.sessionContext.ready;
       const kernel = panel?.sessionContext.session?.kernel;
       if (kernel) {
         frames = await readFrames(kernel);
+        starting = false;
       }
     } catch (error) {
       console.warn(error);
       failed = true;
+      starting = false;
     }
     // A newer request replaces this one
     if (request === this.lastRequest) {
       this.frames = frames;
       this.failed = failed;
+      this.starting = starting;
       this._changed.emit();
     }
   }

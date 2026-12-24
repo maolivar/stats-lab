@@ -2,7 +2,7 @@
 
 A notebook for learning statistics with Python, with a sidebar that writes code through point-and-click forms. Students still choose the method and the variables, run the code, edit it and interpret the results.
 
-**Site:** <https://maolivar.github.io/stats-lab/lab/index.html?path=advertising-and-sales.ipynb>
+**Site:** <https://www.marcelo-olivares.net/stats-lab/lab/index.html?path=advertising-and-sales.ipynb>
 
 Everything runs in the browser with [JupyterLite](https://jupyterlite.readthedocs.io) and Pyodide. There is no server, login or tracking.
 
@@ -40,8 +40,12 @@ python3.14 -m venv .venv-test
 cd tests/e2e
 npm ci && npx playwright install
 npx playwright test
-SITE_URL=https://maolivar.github.io/stats-lab/ npx playwright test   # the published site
+SITE_URL=https://www.marcelo-olivares.net/stats-lab/ npx playwright test   # the published site
 ```
+
+## Size of the first visit
+
+`node tests/e2e/measure-load.mjs https://www.marcelo-olivares.net/stats-lab/` measures the published site with an empty cache. In December 2026 the page needed 2 MB, reading a CSV file 20 MB, and loading statsmodels and seaborn as well 51 MB.
 
 ## Deployment
 
